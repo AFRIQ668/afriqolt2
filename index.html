@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AFRIQ OLT - Registration</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: Arial, Helvetica, sans-serif; background: #F6F1FB; color: #221233; min-height: 100vh; padding: 20px 14px 40px; }
+.wrap { max-width: 520px; margin: 0 auto; }
+.top { display: flex; align-items: center; justify-content: space-between; margin: 8px 0 18px; }
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo-mark { width: 42px; height: 42px; background: #4B1D6B; color: #fff; border-radius: 12px; display: grid; place-items: center; font-family: Georgia, serif; font-weight: 700; font-size: 20px; }
+.logo b { font-family: Georgia, serif; font-size: 20px; letter-spacing: .2px; }
+.logo span { display: block; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: #7A5A9A; font-weight: 600; margin-top: 1px; }
+.badge { background: #fff; border: 1px solid #E6D9F5; color: #4B1D6B; padding: 7px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.card { background: #fff; border: 1px solid #EADFF8; border-radius: 22px; overflow: hidden; box-shadow: 0 10px 30px rgba(75, 29, 107, .08); }
+.hero { background: #4B1D6B; color: #fff; padding: 26px 24px 22px; }
+.hero p.small { font-size: 12px; letter-spacing: 1.4px; text-transform: uppercase; opacity: .75; font-weight: 600; }
+.hero h1 { font-family: Georgia, serif; font-size: 32px; line-height: 1.05; margin: 10px 0 8px; }
+.hero p.sub { font-size: 14px; line-height: 1.5; opacity: .88; }
+.hero .meta { margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+.hero .meta span { background: rgba(255, 255, 255, .14); padding: 6px 10px; border-radius: 999px; font-size: 12px; }
+form { padding: 24px; }
+label { display: block; font-size: 13px; font-weight: 600; margin: 16px 0 7px; }
+label:first-child { margin-top: 0; }
+label i { color: #B00; font-style: normal; }
+input { width: 100%; padding: 13px 14px; border: 1.5px solid #E2D5F1; border-radius: 12px; font-size: 15px; font-family: inherit; background: #FBF8FF; outline: none; color: #221233; }
+input:focus { border-color: #4B1D6B; background: #fff; }
+.hint { font-size: 12px; color: #7A6A8A; margin-top: 5px; line-height: 1.4; }
+.choice-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.choice { border: 1.5px solid #E2D5F1; border-radius: 12px; padding: 12px; cursor: pointer; display: flex; align-items: center; gap: 10px; background: #FBF8FF; }
+.choice input { width: 18px; height: 18px; accent-color: #4B1D6B; }
+.choice:has(input:checked) { border-color: #4B1D6B; background: #F3EBFF; }
+.choice b { font-size: 14px; }
+.choice small { display: block; font-size: 12px; color: #7A6A8A; font-weight: 400; }
+button { width: 100%; margin-top: 22px; background: #4B1D6B; color: #fff; border: none; padding: 15px; border-radius: 13px; font-size: 15px; font-weight: 600; cursor: pointer; }
+button:disabled { opacity: .6; cursor: not-allowed; }
+.note { text-align: center; font-size: 12px; color: #7A6A8A; margin-top: 12px; line-height: 1.5; }
+#msg { display: none; margin-top: 14px; padding: 13px; border-radius: 12px; font-size: 14px; line-height: 1.5; }
+#msg.ok { display: block; background: #E8F7EE; color: #1A5D32; border: 1px solid #B9E5C8; }
+#msg.err { display: block; background: #FDECEC; color: #8B1A1A; border: 1px solid #F5B8B8; }
+.footer { text-align: center; font-size: 12px; color: #9A8AAE; margin-top: 18px; }
+.success-box { display: none; margin-top: 16px; padding: 18px; border: 1.5px solid #B9E5C8; background: #E8F7EE; border-radius: 14px; text-align: center; }
+.success-box h2 { font-family: Georgia, serif; font-size: 26px; color: #4B1D6B; }
+.success-box p { font-size: 14px; line-height: 1.6; color: #333; margin-top: 10px; }
+.venue-box { background: #fff; border-radius: 10px; padding: 12px; margin-top: 12px; text-align: left; }
+.venue-box b { font-size: 12px; color: #4B1D6B; letter-spacing: 1px; }
+.venue-box p { font-size: 15px; font-weight: 700; color: #111; margin-top: 4px; }
+.venue-box small { font-size: 13px; color: #555; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+<div class="logo"><div class="logo-mark">A</div><div><b>AFRIQ</b><span>Community • OLT</span></div></div>
+<div class="badge">Registration Open</div>
+</div>
+<div class="card">
+<div class="hero">
+<p class="small">AFRIQ • OLT Event</p>
+<h1>Save your seat<br>for the OLT.</h1>
+<p class="sub">Fill this once. Your contact is your ID — please use a number you can be reached on.</p>
+<div class="meta"><span>MANKON Zone</span><span>NKWEN Zone</span><span>No alcohol</span></div>
+</div>
+<form id="oltForm">
+<label for="name">Full Name <i></i></label>
+<input id="name" required placeholder="e.g. OGULI STANLEY" autocomplete="name">
+<label for="school">School <i></i></label>
+<input id="school" required placeholder="e.g. GBHS Bamenda Nkwen">
+<label for="contact">Contact (Phone / WhatsApp) <i></i></label>
+<input id="contact" type="tel" required placeholder="e.g. 670 000 000" inputmode="tel" autocomplete="tel">
+<div class="hint">This will be your ID. One registration per number. Don't add +237, just the 9 digits.</div>
+<label>Zone <i></i></label>
+<div class="choice-row">
+<label class="choice"><input type="radio" name="zone" value="MANKON Zone" required><span><b>MANKON</b><small>Mankon Zone</small></span></label>
+<label class="choice"><input type="radio" name="zone" value="NKWEN Zone"><span><b>NKWEN</b><small>Nkwen Zone</small></span></label>
+</div>
+<label for="drink">Choice of Drink <i></i></label>
+<input id="drink" required placeholder="Type your drink e.g. hollandia, Fanta, Juice">
+<div class="hint">Type any drink you want. No alcohol please.</div>
+<button type="submit" id="btn">Register for OLT →</button>
+<div id="msg"></div>
+<div id="successBox" class="success-box">
+<h2>Congratulations!</h2>
+<p id="successText"></p>
+<div class="venue-box"><b>YOUR VENUE</b><p id="venueName"></p><small id="venueDetail"></small></div>
+<p>Please screenshot this page and bring it along.<br>We can't wait to see you!</p>
+</div>
+<p class="note">By registering, you agree to be contacted by AFRIQ about the OLT.<br>Please check your details before submitting.</p>
+</form>
+</div>
+<p class="footer">AFRIQ. A COMMUNITY THAT SEEKS TO BE BETTER THAN WE ARE NOW</p>
+</div>
+<script>
+const SCRIPT_URL = "/api/register";
+const CHECK_URL = "/api/check";
+const form = document.getElementById('oltForm');
+const msg = document.getElementById('msg');
+const btn = document.getElementById('btn');
+const successBox = document.getElementById('successBox');
+const successText = document.getElementById('successText');
+const venueName = document.getElementById('venueName');
+const venueDetail = document.getElementById('venueDetail');
+
+function showMsg(text, type) {
+  msg.textContent = text;
+  msg.className = type;
+  msg.style.display = 'block';
+}
+function cleanContact(raw) {
+  let c = raw.replace(/\D/g, '');
+  if (c.startsWith('237') && c.length > 9) c = c.slice(3);
+  if (c.startsWith('0')) c = c.slice(1);
+  return c;
+}
+function getVenue(zone) {
+  if (zone.toUpperCase().includes('MANKON')) {
+    return { name: 'Mankon Zone', detail: 'Big Mankon Hall' };
+  }
+  return { name: 'Nkwen Zone', detail: 'Blue Pearl Hotel, Mile 3 Nkwen' };
+}
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const name = document.getElementById('name').value.trim();
+  const school = document.getElementById('school').value.trim();
+  const contactRaw = document.getElementById('contact').value.trim();
+  const contact = cleanContact(contactRaw);
+  const zone = document.querySelector('input[name="zone"]:checked')?.value;
+  const drink = document.getElementById('drink').value.trim();
+  if (!name || !school || !zone || !drink) { showMsg('Please fill all fields.', 'err'); return; }
+  if (contact.length !== 9) { showMsg('Please enter a valid 9-digit contact, e.g. 670000000', 'err'); return; }
+
+  btn.disabled = true;
+  btn.textContent = 'Checking your number...';
+  successBox.style.display = 'none';
+  try {
+    const check = await fetch(CHECK_URL + '?check=' + contact);
+    const checkData = await check.json();
+    if (checkData.status === 'duplicate') {
+      const v = getVenue(checkData.zone || zone);
+      showMsg('This number ' + contact + ' has already registered as ' + (checkData.name || '') + '. One number = one registration. Your venue is ' + v.detail + '.', 'err');
+      btn.disabled = false; btn.textContent = 'Register for OLT →'; return;
+    }
+    btn.textContent = 'Registering...';
+    const res = await fetch(SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: name, school: school, contact: contact, zone: zone, drink: drink })
+    });
+    const data = await res.json();
+    if (data.status === 'duplicate') {
+      const v = getVenue(data.zone || zone);
+      showMsg('This number has already registered. One registration per contact. Your venue is ' + v.detail + '.', 'err');
+    } else if (data.status === 'success') {
+      const v = getVenue(zone);
+      successText.textContent = 'Congratulations, ' + name + '! You are successfully registered for OLT (' + zone + '). Your drink (' + drink + ') is noted. Your ID is your contact: ' + contact + '.';
+      venueName.textContent = v.name;
+      venueDetail.textContent = v.detail;
+      successBox.style.display = 'block';
+      showMsg('Success! You are registered.', 'ok');
+      form.reset();
+      window.scrollTo(0, 0);
+    } else {
+      showMsg('Something went wrong. Please try again or contact AFRIQ.', 'err');
+    }
+  } catch (err) {
+    showMsg('Network error. Please check your connection and try again.', 'err');
+  }
+  btn.disabled = false; btn.textContent = 'Register for OLT →';
+});
+</script>
+</body>
+</html>

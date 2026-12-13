@@ -1,0 +1,9 @@
+CREATE TABLE IF NOT EXISTS registrations (
+  id SERIAL PRIMARY KEY,
+  name TEXT NOT NULL,
+  school TEXT NOT NULL,
+  contact VARCHAR(9) UNIQUE NOT NULL,
+  zone TEXT NOT NULL,
+  drink TEXT NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT now()
+);
