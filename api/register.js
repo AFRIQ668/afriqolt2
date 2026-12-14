@@ -6,7 +6,15 @@ export default async function handler(req, res) {
   }
 
   try {
-    const body = req.body || {};
+    let body = req.body || {};
+    if (typeof body === 'string') {
+      try {
+        body = JSON.parse(body);
+      } catch {
+        body = {};
+      }
+    }
+
     const name = String(body.name || '').trim();
     const school = String(body.school || '').trim();
     const contact = String(body.contact || '').replace(/\D/g, '');

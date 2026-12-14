@@ -64,19 +64,19 @@ button:disabled { opacity: .6; cursor: not-allowed; }
 <div class="meta"><span>MANKON Zone</span><span>NKWEN Zone</span><span>No alcohol</span></div>
 </div>
 <form id="oltForm">
-<label for="name">Full Name <i></i></label>
+<label for="name">Full Name <i>*</i></label>
 <input id="name" required placeholder="e.g. OGULI STANLEY" autocomplete="name">
-<label for="school">School <i></i></label>
+<label for="school">School <i>*</i></label>
 <input id="school" required placeholder="e.g. GBHS Bamenda Nkwen">
-<label for="contact">Contact (Phone / WhatsApp) <i></i></label>
+<label for="contact">Contact (Phone / WhatsApp) <i>*</i></label>
 <input id="contact" type="tel" required placeholder="e.g. 670 000 000" inputmode="tel" autocomplete="tel">
 <div class="hint">This will be your ID. One registration per number. Don't add +237, just the 9 digits.</div>
-<label>Zone <i></i></label>
+<label>Zone <i>*</i></label>
 <div class="choice-row">
 <label class="choice"><input type="radio" name="zone" value="MANKON Zone" required><span><b>MANKON</b><small>Mankon Zone</small></span></label>
 <label class="choice"><input type="radio" name="zone" value="NKWEN Zone"><span><b>NKWEN</b><small>Nkwen Zone</small></span></label>
 </div>
-<label for="drink">Choice of Drink <i></i></label>
+<label for="drink">Choice of Drink <i>*</i></label>
 <input id="drink" required placeholder="Type your drink e.g. hollandia, Fanta, Juice">
 <div class="hint">Type any drink you want. No alcohol please.</div>
 <button type="submit" id="btn">Register for OLT →</button>
@@ -163,7 +163,7 @@ form.addEventListener('submit', async (e) => {
       form.reset();
       window.scrollTo(0, 0);
     } else {
-      showMsg('Something went wrong. Please try again or contact AFRIQ.', 'err');
+      showMsg(data.message || 'Something went wrong. Please try again or contact AFRIQ.', 'err');
     }
   } catch (err) {
     showMsg('Network error. Please check your connection and try again.', 'err');
