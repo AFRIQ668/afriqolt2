@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AFRIQ OLT - Admin Dashboard</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: Arial, Helvetica, sans-serif; background: #F6F1FB; color: #221233; min-height: 100vh; padding: 20px 16px 48px; }
+.wrap { max-width: 1020px; margin: 0 auto; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 6px 0 20px; }
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo-mark { width: 42px; height: 42px; background: #4B1D6B; color: #fff; border-radius: 12px; display: grid; place-items: center; font-family: Georgia, serif; font-weight: 700; font-size: 20px; }
+.logo b { font-family: Georgia, serif; font-size: 20px; }
+.logo span { display: block; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: #7A5A9A; font-weight: 600; }
+.top-actions { display: flex; gap: 8px; align-items: center; }
+.card { background: #fff; border: 1px solid #EADFF8; border-radius: 20px; box-shadow: 0 10px 30px rgba(75, 29, 107, .07); overflow: hidden; }
+.login-box { max-width: 420px; margin: 40px auto; padding: 28px 24px; }
+.login-box h1 { font-family: Georgia, serif; font-size: 26px; color: #4B1D6B; margin-bottom: 6px; }
+.login-box p { font-size: 14px; color: #6E5B82; margin-bottom: 18px; line-height: 1.5; }
+label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 7px; }
+input, select { width: 100%; padding: 12px 14px; border: 1.5px solid #E2D5F1; border-radius: 12px; font-size: 14px; font-family: inherit; background: #FBF8FF; outline: none; color: #221233; }
+input:focus, select:focus { border-color: #4B1D6B; background: #fff; }
+.btn { background: #4B1D6B; color: #fff; border: none; padding: 12px 16px; border-radius: 12px; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.btn:hover { opacity: .92; }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+.btn-light { background: #fff; color: #4B1D6B; border: 1.5px solid #E2D5F1; }
+.btn-danger { background: #FDECEC; color: #991B1B; border: 1px solid #F5B8B8; padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+.err { margin-top: 12px; padding: 11px 13px; border-radius: 10px; background: #FDECEC; color: #8B1A1A; border: 1px solid #F5B8B8; font-size: 13px; display: none; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+.stat { background: #fff; border: 1px solid #EADFF8; border-radius: 16px; padding: 18px 20px; }
+.stat small { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 1.2px; color: #7A5A9A; font-weight: 700; }
+.stat strong { display: block; font-family: Georgia, serif; font-size: 32px; color: #4B1D6B; margin-top: 4px; }
+.toolbar { padding: 18px 20px; border-bottom: 1px solid #F0E6FA; display: grid; grid-template-columns: 1fr 190px auto auto; gap: 10px; align-items: center; }
+.table-wrap { width: 100%; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #7A5A9A; background: #FAF6FF; padding: 12px 14px; border-bottom: 1px solid #EADFF8; white-space: nowrap; }
+td { padding: 12px 14px; border-bottom: 1px solid #F4ECFC; vertical-align: middle; }
+tr:hover td { background: #FCF9FF; }
+.pill { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.pill-mankon { background: #EFE4FF; color: #4B1D6B; }
+.pill-nkwen { background: #E3F5EC; color: #165B33; }
+.empty { text-align: center; padding: 36px 16px; color: #7A6A8A; font-size: 14px; }
+.hidden { display: none !important; }
+@media (max-width: 720px) {
+  .stats { grid-template-columns: 1fr; }
+  .toolbar { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="logo">
+      <div class="logo-mark">A</div>
+      <div><b>AFRIQ OLT</b><span>Admin Dashboard</span></div>
+    </div>
+    <div class="top-actions">
+      <a href="/" class="btn btn-light">← Registration Form</a>
+      <button id="logoutBtn" class="btn btn-light hidden" type="button">Lock Dashboard</button>
+    </div>
+  </div>
+
+  <!-- Login Card -->
+  <div id="loginCard" class="card login-box">
+    <h1>Admin Access</h1>
+    <p>Enter your <code>ADMIN_KEY</code> to view, filter, and export OLT seat registrations.</p>
+    <form id="loginForm">
+      <label for="adminKeyInput">Admin Key</label>
+      <input id="adminKeyInput" type="password" required placeholder="Enter ADMIN_KEY" autocomplete="current-password">
+      <button type="submit" id="loginBtn" class="btn" style="width:100%; margin-top:16px;">Unlock Dashboard →</button>
+      <div id="loginErr" class="err"></div>
+    </form>
+  </div>
+
+  <!-- Dashboard View -->
+  <div id="dashView" class="hidden">
+    <div class="stats">
+      <div class="stat"><small>Total Registered</small><strong id="statTotal">0</strong></div>
+      <div class="stat"><small>Mankon Zone</small><strong id="statMankon">0</strong></div>
+      <div class="stat"><small>Nkwen Zone</small><strong id="statNkwen">0</strong></div>
+    </div>
+
+    <div class="card">
+      <div class="toolbar">
+        <input id="searchInput" type="search" placeholder="Search by name, school, contact, or drink...">
+        <select id="zoneFilter">
+          <option value="">All Zones</option>
+          <option value="MANKON">MANKON Zone</option>
+          <option value="NKWEN">NKWEN Zone</option>
+        </select>
+        <button id="refreshBtn" class="btn btn-light" type="button">↻ Refresh</button>
+        <button id="csvBtn" class="btn" type="button">↓ Export CSV</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Full Name</th>
+              <th>School</th>
+              <th>Contact (ID)</th>
+              <th>Zone</th>
+              <th>Drink</th>
+              <th>Registered</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="rowsBody"></tbody>
+        </table>
+      </div>
+      <div id="emptyState" class="empty hidden">No matching registrations found.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = 'afriq_olt_admin_key';
+let adminKey = sessionStorage.getItem(STORAGE_KEY) || '';
+let allRows = [];
+
+const loginCard = document.getElementById('loginCard');
+const dashView = document.getElementById('dashView');
+const logoutBtn = document.getElementById('logoutBtn');
+const loginForm = document.getElementById('loginForm');
+const loginBtn = document.getElementById('loginBtn');
+const loginErr = document.getElementById('loginErr');
+const adminKeyInput = document.getElementById('adminKeyInput');
+const searchInput = document.getElementById('searchInput');
+const zoneFilter = document.getElementById('zoneFilter');
+const rowsBody = document.getElementById('rowsBody');
+const emptyState = document.getElementById('emptyState');
+
+function showLoginError(msg) {
+  loginErr.textContent = msg;
+  loginErr.style.display = 'block';
+}
+
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function formatDate(iso) {
+  if (!iso) return '—';
+  const d = new Date(iso);
+  return isNaN(d) ? String(iso) : d.toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
+}
+
+function updateStats(rows) {
+  document.getElementById('statTotal').textContent = rows.length;
+  document.getElementById('statMankon').textContent = rows.filter(r => (r.zone || '').toUpperCase().includes('MANKON')).length;
+  document.getElementById('statNkwen').textContent = rows.filter(r => (r.zone || '').toUpperCase().includes('NKWEN')).length;
+}
+
+function renderTable() {
+  const q = searchInput.value.trim().toLowerCase();
+  const z = zoneFilter.value.toUpperCase();
+
+  const filtered = allRows.filter((r) => {
+    if (z && !(r.zone || '').toUpperCase().includes(z)) return false;
+    if (!q) return true;
+    return [r.name, r.school, r.contact, r.zone, r.drink]
+      .some(v => String(v || '').toLowerCase().includes(q));
+  });
+
+  if (filtered.length === 0) {
+    rowsBody.innerHTML = '';
+    emptyState.classList.remove('hidden');
+    return;
+  }
+
+  emptyState.classList.add('hidden');
+  rowsBody.innerHTML = filtered.map((r, idx) => {
+    const isMankon = (r.zone || '').toUpperCase().includes('MANKON');
+    return `
+      <tr>
+        <td>${idx + 1}</td>
+        <td><strong>${escapeHtml(r.name)}</strong></td>
+        <td>${escapeHtml(r.school)}</td>
+        <td><code>${escapeHtml(r.contact)}</code></td>
+        <td><span class="pill ${isMankon ? 'pill-mankon' : 'pill-nkwen'}">${escapeHtml(r.zone)}</span></td>
+        <td>${escapeHtml(r.drink)}</td>
+        <td><small>${escapeHtml(formatDate(r.created_at))}</small></td>
+        <td><button class="btn btn-danger" type="button" onclick="deleteRow(${Number(r.id)}, '${escapeHtml(r.name).replace(/'/g, "\\'")}')">Delete</button></td>
+      </tr>
+    `;
+  }).join('');
+}
+
+async function loadRegistrations(keyToUse) {
+  const res = await fetch('/api/admin?key=' + encodeURIComponent(keyToUse));
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(data.message || 'Invalid admin key');
+  }
+  adminKey = keyToUse;
+  sessionStorage.setItem(STORAGE_KEY, adminKey);
+  allRows = data.registrations || [];
+  updateStats(allRows);
+  renderTable();
+  loginCard.classList.add('hidden');
+  dashView.classList.remove('hidden');
+  logoutBtn.classList.remove('hidden');
+}
+
+window.deleteRow = async function(id, name) {
+  if (!confirm(`Remove registration for "${name}"? This cannot be undone.`)) return;
+  try {
+    const res = await fetch(`/api/admin?key=${encodeURIComponent(adminKey)}&id=${id}`, {
+      method: 'DELETE',
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      alert(data.message || 'Could not delete registration.');
+      return;
+    }
+    allRows = allRows.filter(r => Number(r.id) !== id);
+    updateStats(allRows);
+    renderTable();
+  } catch {
+    alert('Network error while deleting.');
+  }
+};
+
+loginForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  loginErr.style.display = 'none';
+  const keyVal = adminKeyInput.value.trim();
+  if (!keyVal) return;
+  loginBtn.disabled = true;
+  loginBtn.textContent = 'Checking key...';
+  try {
+    await loadRegistrations(keyVal);
+    adminKeyInput.value = '';
+  } catch (err) {
+    showLoginError(err.message || 'Unauthorized');
+  }
+  loginBtn.disabled = false;
+  loginBtn.textContent = 'Unlock Dashboard →';
+});
+
+logoutBtn.addEventListener('click', () => {
+  sessionStorage.removeItem(STORAGE_KEY);
+  adminKey = '';
+  allRows = [];
+  dashView.classList.add('hidden');
+  logoutBtn.classList.add('hidden');
+  loginCard.classList.remove('hidden');
+});
+
+document.getElementById('refreshBtn').addEventListener('click', () => loadRegistrations(adminKey));
+document.getElementById('csvBtn').addEventListener('click', () => {
+  const z = zoneFilter.value;
+  const params = new URLSearchParams({ key: adminKey, format: 'csv' });
+  if (z) params.set('zone', z);
+  window.location.href = '/api/admin?' + params.toString();
+});
+
+searchInput.addEventListener('input', renderTable);
+zoneFilter.addEventListener('change', renderTable);
+
+if (adminKey) {
+  loadRegistrations(adminKey).catch(() => {
+    sessionStorage.removeItem(STORAGE_KEY);
+    adminKey = '';
+  });
+}
+</script>
+</body>
+</html>
